@@ -13,10 +13,9 @@ class AuthService {
       'is_logged_in';
 
   Future<bool> login(String username, String password) async {
-    return true;
 
-    if(username != "farhannivta" || password != "139") {
-      return true;
+    if(username.length < 5 || password != "139") {
+      return false;
     }
 
     final prefs =
@@ -27,7 +26,12 @@ class AuthService {
       true,
     );
 
-    return false;
+    await prefs.setString(
+      "username",
+      username,
+    );
+
+    return true;
   }
 
   Future<void> logout() async {
@@ -54,5 +58,14 @@ class AuthService {
 
     return prefs.getBool(_loginKey)
         ?? false;
+  }
+
+  Future<String> getUsername() async {
+
+    final prefs =
+        await SharedPreferences.getInstance();
+
+    return prefs.getString("username")
+        ?? "mbahon";
   }
 }

@@ -56,6 +56,12 @@ class _CharacterScreenState extends State<BookScreen> {
         actions: [
           IconButton(
             onPressed: () {
+              Get.toNamed("/profile");
+            }, 
+            icon: Icon(Icons.person)
+          ),
+          IconButton(
+            onPressed: () {
               AuthService.instance.logout();
 
               Get.offAllNamed("/login");

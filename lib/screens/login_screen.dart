@@ -15,6 +15,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
+  @override
+  void initState() {
+    check();
+    
+    super.initState();
+  }
+
+  Future<void> check() async {
+    if(await AuthService.instance.isLoggedIn()) {
+      Get.offAllNamed("/book");
+    }
+  }
+
   Future<void> loginAttempt() async {
     final String username = usernameController.text;
     final String password = passwordController.text;
@@ -30,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
         duration: Duration(seconds: 3)
       );
 
-      Get.offNamed("/character");
+      Get.offNamed("/book");
     } else {
       Get.snackbar(
         "Failed", 

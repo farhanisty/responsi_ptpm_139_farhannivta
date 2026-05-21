@@ -51,7 +51,7 @@ class _CharacterScreenState extends State<BookScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          "Harry Potter Characters Galery"
+          "Harry Potter Books Galery"
         ),
         actions: [
           IconButton(

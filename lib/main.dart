@@ -3,7 +3,9 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:responsi/bindings/spell_binding.dart';
 import 'package:responsi/screens/login_screen.dart';
+import 'package:responsi/screens/spell_screen.dart';
 import 'package:responsi/services/notification_service.dart';
 
 Future<void> main() async {
@@ -26,9 +28,10 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      initialRoute: "/login",
+      initialRoute: "/spell",
       getPages: [
-        GetPage(name: "/login", page: () => LoginScreen())
+        GetPage(name: "/login", page: () => LoginScreen()),
+        GetPage(name: "/spell", page: () => SpellScreen(), binding: SpellBinding())
       ]
     );
   }

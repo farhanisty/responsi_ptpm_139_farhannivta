@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
 import 'package:responsi/models/spell.dart';
 import 'package:responsi/repository/spell_repository.dart';
+import 'package:responsi/services/auth_service.dart';
 
 class ApiSpellRepository implements SpellRepository {
   final box =
@@ -62,10 +63,11 @@ class ApiSpellRepository implements SpellRepository {
   }
 
   Future<List<int>> _getItems() async {
+    final username = await AuthService.instance.getUsername();
     final List<int> favoriteIds =
     List<int>.from(
       box.get(
-        'favorite_ids',
+        username,
         defaultValue: [],
       ),
     );
@@ -74,26 +76,28 @@ class ApiSpellRepository implements SpellRepository {
   }
 
   void _addItem(int id) async {
+    final username = await AuthService.instance.getUsername();
     final List<int> favoriteIds =
     await _getItems();
 
     favoriteIds.add(id);
 
     await box.put(
-      'favorite_ids',
+      username,
       favoriteIds,
     );
   }
 
 
   void _deleteItem(int id) async {
+    final username = await AuthService.instance.getUsername();
     final List<int> favoriteIds =
     await _getItems();
 
     favoriteIds.remove(id);
 
     await box.put(
-      'favorite_ids',
+      username,
       favoriteIds,
     );
   }

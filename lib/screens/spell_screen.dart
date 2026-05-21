@@ -29,9 +29,9 @@ class SpellScreen extends GetView<SpellController> {
         padding: EdgeInsets.all(16),
         child: ElevatedButton(
           onPressed: () {
-            Get.toNamed("character");
+            Get.toNamed("/book");
           }, 
-          child: Text("Characters")),
+          child: Text("Books")),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {

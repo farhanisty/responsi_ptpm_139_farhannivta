@@ -4,6 +4,10 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:hive/hive.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:responsi/bindings/spell_binding.dart';
+import 'package:responsi/repository/api_book_repository.dart';
+import 'package:responsi/repository/book_repository.dart';
+import 'package:responsi/screens/book_screen.dart';
+import 'package:responsi/screens/favorite_screen.dart';
 import 'package:responsi/screens/login_screen.dart';
 import 'package:responsi/screens/spell_screen.dart';
 import 'package:responsi/services/notification_service.dart';
@@ -27,11 +31,16 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    BookRepository bookRepository = ApiBookRepository();
+
     return GetMaterialApp(
-      initialRoute: "/spell",
+      initialRoute: "/book",
       getPages: [
         GetPage(name: "/login", page: () => LoginScreen()),
-        GetPage(name: "/spell", page: () => SpellScreen(), binding: SpellBinding())
+        GetPage(name: "/book", page: () => BookScreen(repository: bookRepository)),
+        GetPage(name: "/spell", page: () => SpellScreen(), binding: SpellBinding()),
+        GetPage(name: "/favorite", page: () => FavoriteScreen(), binding: SpellBinding()),
       ]
     );
   }
